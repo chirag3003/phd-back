@@ -6,15 +6,6 @@ import { supervisorRoutes } from "./supervisor.routes.ts";
 
 const routes = new Hono();
 
-// Health check
-routes.get("/health", (c) => {
-  return ApiResponse.success(
-    c,
-    { status: "ok", timestamp: new Date().toISOString() },
-    "Server is healthy",
-  );
-});
-
 // Register resource routes
 routes.route("/users", userRoutes);
 routes.route("/posts", postRoutes);
