@@ -6,11 +6,7 @@ export const createScholarSchema = z.object({
     .min(1, "Name cannot be empty")
     .max(50, "Name must be less than 50 characters")
     .trim(),
-  profilePicture: z
-    .string()
-    .url("Invalid URL format")
-    .trim()
-    .optional(),
+  profilePicture: z.string().url("Invalid URL format").trim().optional(),
   prn: z
     .string({ error: "PRN is required" })
     .min(1, "PRN cannot be empty")
@@ -65,36 +61,18 @@ export const updateScholarSchema = z.object({
     .max(50, "Name must be less than 50 characters")
     .trim()
     .optional(),
-  profilePicture: z
-    .string()
-    .url("Invalid URL format")
-    .trim()
-    .optional(),
-  prn: z
-    .string()
-    .min(1, "PRN cannot be empty")
-    .trim()
-    .optional(),
+  profilePicture: z.string().url("Invalid URL format").trim().optional(),
+  prn: z.string().min(1, "PRN cannot be empty").trim().optional(),
   email: z
     .string()
     .email("Invalid email address")
     .toLowerCase()
     .trim()
     .optional(),
-  gender: z
-    .enum(["Male", "Female", "Other"])
-    .optional(),
-  dateOfBirth: z
-    .string()
-    .datetime("Invalid date format")
-    .optional(),
-  category: z
-    .enum(["General", "SC", "ST", "OBC", "EWS"])
-    .optional(),
-  admissionDate: z
-    .string()
-    .datetime("Invalid date format")
-    .optional(),
+  gender: z.enum(["Male", "Female", "Other"]).optional(),
+  dateOfBirth: z.string().datetime("Invalid date format").optional(),
+  category: z.enum(["General", "SC", "ST", "OBC", "EWS"]).optional(),
+  admissionDate: z.string().datetime("Invalid date format").optional(),
   batchYear: z
     .number()
     .int("Batch year must be an integer")
@@ -106,10 +84,7 @@ export const updateScholarSchema = z.object({
     .min(1, "Specialization cannot be empty")
     .trim()
     .optional(),
-  department: z
-    .string()
-    .min(1, "Department cannot be empty")
-    .optional(),
+  department: z.string().min(1, "Department cannot be empty").optional(),
   phoneNumber: z
     .string()
     .length(10, "Phone number must be exactly 10 digits")
@@ -127,3 +102,14 @@ export const updateScholarSchema = z.object({
 
 export type CreateScholarInput = z.infer<typeof createScholarSchema>;
 export type UpdateScholarInput = z.infer<typeof updateScholarSchema>;
+
+// type myObject = {
+//   name: string,
+//   age: number
+// };
+// let  a: myObject
+// a = {
+//   name: "Anandita",
+//   age: 21
+
+// }

@@ -20,7 +20,7 @@ const phase4Schema = new Schema({
     },
     panelMembers: [String],
   },
-  setpC: {
+  stepC: {
     progressReportURL: {
       type: String,
       required: [true, "Progress report URL is required"],

@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const createCourseWorkSchema = z.object({
+export const createPhase1Schema = z.object({
   scholarId: z
     .string({ error: "Scholar ID is required" })
     .regex(/^[a-f\d]{24}$/i, "Invalid Scholar ID"),
@@ -17,20 +17,15 @@ export const createCourseWorkSchema = z.object({
     .datetime("Invalid date format"),
 });
 
-export const updateCourseWorkSchema = z.object({
+export const updatePhase1Schema = z.object({
   markSheetURL: z
     .string()
     .min(1, "Mark sheet URL cannot be empty")
     .url("Invalid URL format")
     .optional(),
-  status: z
-    .enum(["pending", "approved", "rejected"])
-    .optional(),
-  submissionDate: z
-    .string()
-    .datetime("Invalid date format")
-    .optional(),
+  status: z.enum(["pending", "approved", "rejected"]).optional(),
+  submissionDate: z.string().datetime("Invalid date format").optional(),
 });
 
-export type CreateCourseWorkInput = z.infer<typeof createCourseWorkSchema>;
-export type UpdateCourseWorkInput = z.infer<typeof updateCourseWorkSchema>;
+export type CreatePhase1Input = z.infer<typeof createPhase1Schema>;
+export type UpdatePhase1Input = z.infer<typeof updatePhase1Schema>;

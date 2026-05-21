@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const createRacSchema = z.object({
+export const createPhase2Schema = z.object({
   scholarId: z
     .string({ error: "Scholar ID is required" })
     .regex(/^[a-f\d]{24}$/i, "Invalid Scholar ID"),
@@ -26,7 +26,7 @@ export const createRacSchema = z.object({
     .default("pending"),
 });
 
-export const updateRacSchema = z.object({
+export const updatePhase2Schema = z.object({
   committeeMembers: z
     .array(z.string().min(1, "Committee member name cannot be empty"))
     .min(1, "At least one committee member is required")
@@ -41,14 +41,9 @@ export const updateRacSchema = z.object({
     .min(1, "Approval letter URL cannot be empty")
     .url("Invalid URL format")
     .optional(),
-  racDate: z
-    .string()
-    .datetime("Invalid date format")
-    .optional(),
-  status: z
-    .enum(["pending", "approved", "rejected"])
-    .optional(),
+  racDate: z.string().datetime("Invalid date format").optional(),
+  status: z.enum(["pending", "approved", "rejected"]).optional(),
 });
 
-export type CreateRacInput = z.infer<typeof createRacSchema>;
-export type UpdateRacInput = z.infer<typeof updateRacSchema>;
+export type CreatePhase2Input = z.infer<typeof createPhase2Schema>;
+export type UpdatePhase2Input = z.infer<typeof updatePhase2Schema>;
