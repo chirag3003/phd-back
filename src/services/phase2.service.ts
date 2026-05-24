@@ -6,6 +6,10 @@ import type {
 } from "../schemas/phase2.schema.ts";
 
 export class Phase2Service {
+  static async findApprovedByScholarId(scholarId: string) {
+    return Phase2.findOne({ scholarId, status: "approved" });
+  }
+
   static async create(data: CreatePhase2Input) {
     return Phase2.create(data);
   }

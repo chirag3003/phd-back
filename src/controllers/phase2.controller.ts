@@ -1,5 +1,7 @@
 import type { Context } from "hono";
 import { Phase2Service } from "../services/phase2.service.ts";
+import { Phase1Service } from "../services/phase1.service.ts";
+import { ScholarService } from "../services/scholar.service.ts";
 import {
   createPhase2Schema,
   updatePhase2Schema,
@@ -10,10 +12,30 @@ import { ApiError } from "../lib/api-error.ts";
 export class Phase2Controller {
   static async create(c: Context) {
     const body = await c.req.json();
-    const parsed = createPhase2Schema.safeParse(body);
 
+    const parsed = createPhase2Schema.safeParse(body);
     if (!parsed.success) {
       throw ApiError.badRequest("Validation failed", parsed.error.issues);
+    }
+
+    const phase1Approved = await Phase1Service.findApprovedByScholarId(
+      parsed.data.scholarId,
+    );
+
+    if (!phase1Approved) {
+      throw ApiError.badRequest(
+        "Phase 2 cannot be created until Phase 1 is approved",
+      );
+    }
+
+    const existingApproved = await Phase2Service.findApprovedByScholarId(
+      parsed.data.scholarId,
+    );
+
+    if (existingApproved) {
+      throw ApiError.badRequest(
+        "Phase 2 has already been approved for this scholar",
+      );
     }
 
     const phase2 = await Phase2Service.create(parsed.data);
@@ -51,6 +73,13 @@ export class Phase2Controller {
     }
 
     const phase2 = await Phase2Service.update(id!, parsed.data);
+
+    if (parsed.data.status === "approved") {
+      await ScholarService.update(phase2.scholarId as any, {
+        courseProgress: "Phase 2",
+      });
+    }
+
     return c.json(phase2, "Phase 2 updated successfully");
   }
 

@@ -6,6 +6,10 @@ import type {
 } from "../schemas/phase1.schema.ts";
 
 export class Phase1Service {
+  static async findApprovedByScholarId(scholarId: string) {
+    return Phase1.findOne({ scholarId, status: "approved" });
+  }
+
   static async create(data: CreatePhase1Input) {
     return Phase1.create(data);
   }
@@ -41,7 +45,7 @@ export class Phase1Service {
   }
 
   static async getByScholarId(scholarId: string) {
-    const phase1 = await Phase1.findOne({ scholarId }).populate(
+    const phase1 = await Phase1.find({ scholarId }).populate(
       "scholarId",
       "name prn email",
     );

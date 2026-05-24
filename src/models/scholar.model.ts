@@ -81,9 +81,10 @@ const scholarSchema = new Schema({
         minLength: [10, "Phone number must be more"] 
       },
 
-     courseProgress: {
-        enum: ['Phase 1', 'Phase 2', 'Phase 3', 'Phase 4']
-     },
+      courseProgress: {
+        type: String,
+        enum: ["Phase 1", "Phase 2", "Phase 3", "Phase 4"],
+      },
 
      supervisorId: {
         type: mongoose.Schema.Types.ObjectId,

@@ -1,5 +1,7 @@
 import type { Context } from "hono";
 import { Phase4Service } from "../services/phase4.service.ts";
+import { Phase3Service } from "../services/phase3.service.ts";
+import { ScholarService } from "../services/scholar.service.ts";
 import {
   createPhase4Schema,
   updatePhase4Schema,
@@ -14,6 +16,26 @@ export class Phase4Controller {
 
     if (!parsed.success) {
       throw ApiError.badRequest("Validation failed", parsed.error.issues);
+    }
+
+    const seminar6Approved = await Phase3Service.findApprovedSeminar(
+      parsed.data.scholarId,
+      6,
+    );
+
+    if (!seminar6Approved) {
+      throw ApiError.badRequest(
+        "Phase 4 cannot be started until Phase 3 (Seminar 6) is approved",
+      );
+    }
+
+    const existingPhase4 = await Phase4Service.findOneByScholarId(
+      parsed.data.scholarId,
+    );
+    if (existingPhase4) {
+      throw ApiError.badRequest(
+        "Phase 4 record already exists for this scholar",
+      );
     }
 
     const phase4 = await Phase4Service.create(parsed.data);
@@ -51,6 +73,13 @@ export class Phase4Controller {
     }
 
     const phase4 = await Phase4Service.update(id!, parsed.data);
+
+    if (parsed.data.stepD?.markDegreeAwarded === true) {
+      await ScholarService.update(phase4.scholarId as any, {
+        courseProgress: "Phase 4",
+      });
+    }
+
     return c.json(phase4, "Phase 4 updated successfully");
   }
 

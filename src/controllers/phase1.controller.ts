@@ -1,5 +1,6 @@
 import type { Context } from "hono";
 import { Phase1Service } from "../services/phase1.service.ts";
+import { ScholarService } from "../services/scholar.service.ts";
 import {
   createPhase1Schema,
   updatePhase1Schema,
@@ -14,6 +15,16 @@ export class Phase1Controller {
 
     if (!parsed.success) {
       throw ApiError.badRequest("Validation failed", parsed.error.issues);
+    }
+
+    const existingApproved = await Phase1Service.findApprovedByScholarId(
+      parsed.data.scholarId,
+    );
+
+    if (existingApproved) {
+      throw ApiError.badRequest(
+        "Phase 1 has already been approved for this scholar",
+      );
     }
 
     const phase1 = await Phase1Service.create(parsed.data);
@@ -51,6 +62,13 @@ export class Phase1Controller {
     }
 
     const phase1 = await Phase1Service.update(id!, parsed.data);
+
+    if (parsed.data.status === "approved") {
+      await ScholarService.update(phase1.scholarId as any, {
+        courseProgress: "Phase 1",
+      });
+    }
+
     return c.json(phase1, "Phase 1 updated successfully");
   }
 
