@@ -21,4 +21,3 @@ routes.route("/phase3", phase3Routes);
 routes.route("/phase4", phase4Routes);
 
 export { routes };
-

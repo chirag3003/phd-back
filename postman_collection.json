@@ -1,0 +1,810 @@
+{
+  "info": {
+    "name": "PhD Lifecycle Management API",
+    "description": "Complete API collection for the PhD Lifecycle Management ERP backend. Covers Users, Posts, Supervisors, Scholars, and Phase 1–4 endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api",
+      "type": "string"
+    },
+    {
+      "key": "userId",
+      "value": "PASTE_USER_ID_HERE",
+      "type": "string"
+    },
+    {
+      "key": "postId",
+      "value": "PASTE_POST_ID_HERE",
+      "type": "string"
+    },
+    {
+      "key": "supervisorId",
+      "value": "PASTE_SUPERVISOR_ID_HERE",
+      "type": "string"
+    },
+    {
+      "key": "scholarId",
+      "value": "PASTE_SCHOLAR_ID_HERE",
+      "type": "string"
+    },
+    {
+      "key": "phase1Id",
+      "value": "PASTE_PHASE1_ID_HERE",
+      "type": "string"
+    },
+    {
+      "key": "phase2Id",
+      "value": "PASTE_PHASE2_ID_HERE",
+      "type": "string"
+    },
+    {
+      "key": "phase3Id",
+      "value": "PASTE_PHASE3_ID_HERE",
+      "type": "string"
+    },
+    {
+      "key": "phase4Id",
+      "value": "PASTE_PHASE4_ID_HERE",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Users",
+      "description": "User management endpoints",
+      "item": [
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/users",
+              "host": ["{{baseUrl}}"],
+              "path": ["users"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john.doe@example.com\",\n  \"password\": \"password123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users?page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["users"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get User By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users/{{userId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["users", "{{userId}}"]
+            }
+          }
+        },
+        {
+          "name": "Update User",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/users/{{userId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["users", "{{userId}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Updated\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete User",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users/{{userId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["users", "{{userId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Posts",
+      "description": "Post management endpoints",
+      "item": [
+        {
+          "name": "Create Post",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/posts",
+              "host": ["{{baseUrl}}"],
+              "path": ["posts"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"My First Post\",\n  \"content\": \"This is the content of my first post.\",\n  \"author\": \"{{userId}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Posts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/posts?page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["posts"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Post By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/posts/{{postId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["posts", "{{postId}}"]
+            }
+          }
+        },
+        {
+          "name": "Update Post",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/posts/{{postId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["posts", "{{postId}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Updated Post Title\",\n  \"content\": \"Updated content.\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Post",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/posts/{{postId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["posts", "{{postId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Supervisors",
+      "description": "Supervisor management endpoints",
+      "item": [
+        {
+          "name": "Create Supervisor",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/supervisors",
+              "host": ["{{baseUrl}}"],
+              "path": ["supervisors"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Dr. Rajesh Kumar\",\n  \"email\": \"rajesh.kumar@university.edu\",\n  \"websiteLink\": \"https://university.edu/rajesh\",\n  \"designation\": \"Professor\",\n  \"department\": \"Computer Science\",\n  \"interestArea\": [\"Machine Learning\", \"Data Science\"],\n  \"phoneNumber\": \"9876543210\",\n  \"profilePicture\": \"https://example.com/photo.jpg\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Supervisors",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/supervisors",
+              "host": ["{{baseUrl}}"],
+              "path": ["supervisors"]
+            }
+          }
+        },
+        {
+          "name": "Get Supervisor By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/supervisors/{{supervisorId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["supervisors", "{{supervisorId}}"]
+            }
+          }
+        },
+        {
+          "name": "Update Supervisor",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/supervisors/{{supervisorId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["supervisors", "{{supervisorId}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"designation\": \"Associate Professor\",\n  \"interestArea\": [\"Machine Learning\", \"Deep Learning\", \"NLP\"]\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Supervisor",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/supervisors/{{supervisorId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["supervisors", "{{supervisorId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Scholars",
+      "description": "Scholar management endpoints",
+      "item": [
+        {
+          "name": "Create Scholar",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/scholars",
+              "host": ["{{baseUrl}}"],
+              "path": ["scholars"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Anandita Sharma\",\n  \"prn\": \"PRN2024001\",\n  \"email\": \"anandita@university.edu\",\n  \"gender\": \"Female\",\n  \"dateOfBirth\": \"2000-05-15T00:00:00.000Z\",\n  \"category\": \"General\",\n  \"admissionDate\": \"2024-07-01T00:00:00.000Z\",\n  \"batchYear\": 2024,\n  \"specialization\": \"Artificial Intelligence\",\n  \"department\": \"Computer Science\",\n  \"phoneNumber\": \"9876543210\",\n  \"courseProgress\": \"Phase 1\",\n  \"supervisorId\": \"{{supervisorId}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Scholars",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/scholars?page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["scholars"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Scholar By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/scholars/{{scholarId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["scholars", "{{scholarId}}"]
+            }
+          }
+        },
+        {
+          "name": "Update Scholar",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/scholars/{{scholarId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["scholars", "{{scholarId}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"courseProgress\": \"Phase 2\",\n  \"specialization\": \"AI & Machine Learning\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Scholar",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/scholars/{{scholarId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["scholars", "{{scholarId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Phase 1 - Course Work",
+      "description": "Phase 1 (Course Work) endpoints — marksheet upload and approval",
+      "item": [
+        {
+          "name": "Create Phase 1",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/phase1",
+              "host": ["{{baseUrl}}"],
+              "path": ["phase1"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"scholarId\": \"{{scholarId}}\",\n  \"markSheetURL\": \"https://example.com/marksheet.pdf\",\n  \"status\": \"pending\",\n  \"submissionDate\": \"2025-01-15T00:00:00.000Z\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Phase 1",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/phase1?page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["phase1"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Phase 1 By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/phase1/{{phase1Id}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["phase1", "{{phase1Id}}"]
+            }
+          }
+        },
+        {
+          "name": "Get Phase 1 By Scholar ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/phase1/scholar/{{scholarId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["phase1", "scholar", "{{scholarId}}"]
+            }
+          }
+        },
+        {
+          "name": "Update Phase 1",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/phase1/{{phase1Id}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["phase1", "{{phase1Id}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"approved\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Phase 1",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/phase1/{{phase1Id}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["phase1", "{{phase1Id}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Phase 2 - RAC & Research",
+      "description": "Phase 2 (RAC Formation & Research Formulation) endpoints",
+      "item": [
+        {
+          "name": "Create Phase 2",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/phase2",
+              "host": ["{{baseUrl}}"],
+              "path": ["phase2"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"scholarId\": \"{{scholarId}}\",\n  \"committeeMembers\": [\"Dr. A. Sharma\", \"Dr. B. Patel\", \"Dr. C. Gupta\"],\n  \"researchTitle\": \"Deep Learning Approaches for Medical Image Analysis\",\n  \"approvalLetterURL\": \"https://example.com/approval-letter.pdf\",\n  \"racDate\": \"2025-03-20T00:00:00.000Z\",\n  \"status\": \"pending\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Phase 2",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/phase2?page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["phase2"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Phase 2 By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/phase2/{{phase2Id}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["phase2", "{{phase2Id}}"]
+            }
+          }
+        },
+        {
+          "name": "Get Phase 2 By Scholar ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/phase2/scholar/{{scholarId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["phase2", "scholar", "{{scholarId}}"]
+            }
+          }
+        },
+        {
+          "name": "Update Phase 2",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/phase2/{{phase2Id}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["phase2", "{{phase2Id}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"approved\",\n  \"researchTitle\": \"Updated: Deep Learning for Medical Image Segmentation\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Phase 2",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/phase2/{{phase2Id}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["phase2", "{{phase2Id}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Phase 3 - Progress Seminars",
+      "description": "Phase 3 (Progress Seminars) endpoints — recurring seminar records",
+      "item": [
+        {
+          "name": "Create Phase 3 (Seminar 1)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/phase3",
+              "host": ["{{baseUrl}}"],
+              "path": ["phase3"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"scholarId\": \"{{scholarId}}\",\n  \"progressReportURL\": \"https://example.com/progress-report-1.pdf\",\n  \"status\": \"approved\",\n  \"seminarNo\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Create Phase 3 (Seminar 2)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/phase3",
+              "host": ["{{baseUrl}}"],
+              "path": ["phase3"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"scholarId\": \"{{scholarId}}\",\n  \"progressReportURL\": \"https://example.com/progress-report-2.pdf\",\n  \"seminarNo\": 2\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Phase 3",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/phase3?page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["phase3"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Phase 3 By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/phase3/{{phase3Id}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["phase3", "{{phase3Id}}"]
+            }
+          }
+        },
+        {
+          "name": "Get Phase 3 By Scholar ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/phase3/scholar/{{scholarId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["phase3", "scholar", "{{scholarId}}"]
+            }
+          }
+        },
+        {
+          "name": "Update Phase 3",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/phase3/{{phase3Id}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["phase3", "{{phase3Id}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"approved\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Phase 3",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/phase3/{{phase3Id}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["phase3", "{{phase3Id}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Phase 4 - Submission & Defense",
+      "description": "Phase 4 (Submission & Defense) endpoints — stepA (Presynopsis), stepB (Synopsis), stepC (Thesis), stepD (Final Defense)",
+      "item": [
+        {
+          "name": "Create Phase 4",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/phase4",
+              "host": ["{{baseUrl}}"],
+              "path": ["phase4"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"scholarId\": \"{{scholarId}}\",\n  \"stepA\": {\n    \"progressReportURL\": \"https://example.com/presynopsis.pdf\",\n    \"panelMembers\": [\"Dr. A. Sharma\", \"Dr. B. Patel\"]\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Phase 4",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/phase4?page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["phase4"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Phase 4 By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/phase4/{{phase4Id}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["phase4", "{{phase4Id}}"]
+            }
+          }
+        },
+        {
+          "name": "Get Phase 4 By Scholar ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/phase4/scholar/{{scholarId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["phase4", "scholar", "{{scholarId}}"]
+            }
+          }
+        },
+        {
+          "name": "Update Phase 4 - Add Step B",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/phase4/{{phase4Id}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["phase4", "{{phase4Id}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stepB\": {\n    \"progressReportURL\": \"https://example.com/synopsis.pdf\",\n    \"panelMembers\": [\"Dr. A. Sharma\", \"Dr. D. Verma\"]\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Phase 4 - Add Step C",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/phase4/{{phase4Id}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["phase4", "{{phase4Id}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stepC\": {\n    \"progressReportURL\": \"https://example.com/thesis-draft.pdf\",\n    \"panelMembers\": [\"Dr. A. Sharma\", \"Dr. B. Patel\", \"Dr. C. Gupta\"]\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Phase 4 - Mark Degree Awarded",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/phase4/{{phase4Id}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["phase4", "{{phase4Id}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stepD\": {\n    \"markDegreeAwarded\": true\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Phase 4",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/phase4/{{phase4Id}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["phase4", "{{phase4Id}}"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

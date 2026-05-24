@@ -8,6 +8,6 @@ phase1Routes.get("/", Phase1Controller.getAll);
 phase1Routes.get("/scholar/:scholarId", Phase1Controller.getByScholarId);
 phase1Routes.get("/:id", Phase1Controller.getById);
 phase1Routes.put("/:id", Phase1Controller.update);
-phase1Routes.delete("/:id", Phase1Controller.delete);
+//phase1Routes.delete("/:id", Phase1Controller.delete);
 
 export { phase1Routes };

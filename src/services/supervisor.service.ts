@@ -12,18 +12,17 @@ export class SupervisorService {
 
   static async getAll() {
     const [items, total] = await Promise.all([
-      Supervisor.find()
-        .sort({ createdAt: -1 }),
+      Supervisor.find().sort({ createdAt: -1 }),
       Supervisor.countDocuments(),
     ]);
     return {
       items,
-      total
+      total,
     };
   }
 
   static async getById(id: string) {
-    const post = await Supervisor.findById(id).populate("author");
+    const post = await Supervisor.findById(id);
     if (!post) {
       throw ApiError.notFound("Supervisor not found");
     }
@@ -34,7 +33,7 @@ export class SupervisorService {
     const post = await Supervisor.findByIdAndUpdate(id, data, {
       new: true,
       runValidators: true,
-    }).populate("author");
+    });
     if (!post) {
       throw ApiError.notFound("Supervisor not found");
     }

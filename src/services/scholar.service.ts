@@ -14,7 +14,7 @@ export class ScholarService {
     const skip = (page - 1) * limit;
     const [items, total] = await Promise.all([
       Scholar.find()
-        .populate("author", "name email")
+        .populate("supervisorId")
         .skip(skip)
         .limit(limit)
         .sort({ createdAt: -1 }),
@@ -30,7 +30,7 @@ export class ScholarService {
   }
 
   static async getById(id: string) {
-    const post = await Scholar.findById(id).populate("author");
+    const post = await Scholar.findById(id).populate("supervisorId");
     if (!post) {
       throw ApiError.notFound("Scholar not found");
     }
@@ -41,7 +41,7 @@ export class ScholarService {
     const post = await Scholar.findByIdAndUpdate(id, data, {
       new: true,
       runValidators: true,
-    }).populate("author");
+    }).populate("supervisorId");
     if (!post) {
       throw ApiError.notFound("Scholar not found");
     }
