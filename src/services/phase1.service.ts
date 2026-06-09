@@ -45,7 +45,7 @@ export class Phase1Service {
   }
 
   static async getByScholarId(scholarId: string) {
-    const phase1 = await Phase1.find({ scholarId }).populate(
+    const phase1 = await Phase1.findOne({ scholarId }).populate(
       "scholarId",
       "name prn email",
     );
