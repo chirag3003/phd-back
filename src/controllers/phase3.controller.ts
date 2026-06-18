@@ -1,5 +1,7 @@
 import type { Context } from "hono";
 import { Phase3Service } from "../services/phase3.service.ts";
+import { Phase2Service } from "../services/phase2.service.ts";
+//import { ScholarService } from "../services/scholar.service.ts";
 import {
   createPhase3Schema,
   updatePhase3Schema,
@@ -10,10 +12,33 @@ import { ApiError } from "../lib/api-error.ts";
 export class Phase3Controller {
   static async create(c: Context) {
     const body = await c.req.json();
-    const parsed = createPhase3Schema.safeParse(body);
 
+    const parsed = createPhase3Schema.safeParse(body);
     if (!parsed.success) {
       throw ApiError.badRequest("Validation failed", parsed.error.issues);
+    }
+
+    const phase2Approved = await Phase2Service.findApprovedByScholarId(
+      parsed.data.scholarId,
+    );
+
+    if (!phase2Approved) {
+      throw ApiError.badRequest(
+        "Phase 3 cannot be created until Phase 2 is approved",
+      );
+    }
+
+    //const phase1Seminar1Approved = await Phase1Service.
+
+    const existingSeminarApproved = await Phase3Service.findApprovedSeminar(
+      parsed.data.scholarId,
+      parsed.data.seminarNo,
+    );
+
+    if (existingSeminarApproved) {
+      throw ApiError.badRequest(
+        "Phase 3 has already been approved for this scholar",
+      );
     }
 
     const phase3 = await Phase3Service.create(parsed.data);

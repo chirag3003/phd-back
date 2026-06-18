@@ -34,7 +34,10 @@ export class Phase3Service {
   }
 
   static async getById(id: string) {
-    const phase3 = await Phase3.findById(id).populate("scholarId", "name prn email");
+    const phase3 = await Phase3.findById(id).populate(
+      "scholarId",
+      "name prn email",
+    );
     if (!phase3) {
       throw ApiError.notFound("Phase 3 record not found");
     }
