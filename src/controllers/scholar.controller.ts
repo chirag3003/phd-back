@@ -17,9 +17,7 @@ export class ScholarController {
     }
 
     const scholar = await ScholarService.create(parsed.data);
-    return c.json(scholar, {
-      status: 201,
-    });
+    return ApiResponse.created(c, scholar, "Scholar registered successfully");
   }
 
   static async getAll(c: Context) {
@@ -35,6 +33,12 @@ export class ScholarController {
     return ApiResponse.success(c, scholar);
   }
 
+  static async getBySupervisorId(c: Context) {
+    const supervisorId = c.req.param("supervisorId")!;
+    const scholars = await ScholarService.getBySupervisorId(supervisorId);
+    return ApiResponse.success(c, { items: scholars, total: scholars.length });
+  }
+
   static async update(c: Context) {
     const id = c.req.param("id");
     const body = await c.req.json();
@@ -45,12 +49,12 @@ export class ScholarController {
     }
 
     const scholar = await ScholarService.update(id!, parsed.data);
-    return c.json(scholar, "Scholar updated successfully");
+    return ApiResponse.success(c, scholar, "Scholar updated successfully");
   }
 
   static async delete(c: Context) {
     const id = c.req.param("id")!;
     await ScholarService.delete(id);
-    return c.json("Scholar deleted successfully");
+    return ApiResponse.success(c, null, "Scholar deleted successfully");
   }
 }

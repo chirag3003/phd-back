@@ -1,27 +1,31 @@
 import mongoose, { Schema, type InferSchemaType } from "mongoose";
-//import { maxLength, number } from "zod";
 
-const phase1Schema = new Schema({
-  scholarId: {
-    type: mongoose.Schema.Types.ObjectId,
-    required: [true, "Scholar ID is required"],
-    ref: "Scholar",
-  },
+const phase1Schema = new Schema(
+  {
+    scholarId: {
+      type: mongoose.Schema.Types.ObjectId,
+      required: [true, "Scholar ID is required"],
+      ref: "Scholar",
+    },
 
-  markSheetURL: {
-    type: String,
-    required: [true, "Mark sheet URL is required"],
-  },
+    markSheetURL: {
+      type: String,
+      required: [true, "Mark sheet URL is required"],
+    },
 
-  status: {
-    enum: ["pending", "approved", "rejected"],
-  },
+    status: {
+      type: String,
+      enum: ["pending", "approved", "rejected"],
+      default: "pending",
+    },
 
-  submissionDate: {
-    type: Date,
-    required: [true, "Submission date is required"],
+    submissionDate: {
+      type: Date,
+      required: [true, "Submission date is required"],
+    },
   },
-});
+  { timestamps: true },
+);
 
 export type IPhase1 = InferSchemaType<typeof phase1Schema>;
 export const Phase1 = mongoose.model("Phase1", phase1Schema);
