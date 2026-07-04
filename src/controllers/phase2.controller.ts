@@ -39,9 +39,7 @@ export class Phase2Controller {
     }
 
     const phase2 = await Phase2Service.create(parsed.data);
-    return c.json(phase2, {
-      status: 201,
-    });
+    return ApiResponse.created(c, phase2, "Phase 2 record created");
   }
 
   static async getAll(c: Context) {
@@ -80,12 +78,12 @@ export class Phase2Controller {
       });
     }
 
-    return c.json(phase2, "Phase 2 updated successfully");
+    return ApiResponse.success(c, phase2, "Phase 2 updated successfully");
   }
 
   static async delete(c: Context) {
     const id = c.req.param("id")!;
     await Phase2Service.delete(id);
-    return c.json("Phase 2 deleted successfully");
+    return ApiResponse.success(c, null, "Phase 2 deleted successfully");
   }
 }

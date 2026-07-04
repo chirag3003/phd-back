@@ -1,4 +1,8 @@
 import { Scholar } from "../models/scholar.model.ts";
+import { Phase1 } from "../models/phase1.model.ts";
+import { Phase2 } from "../models/phase2.model.ts";
+import { Phase3 } from "../models/phase3.model.ts";
+import { Phase4 } from "../models/phase4.model.ts";
 import { ApiError } from "../lib/api-error.ts";
 import type {
   CreateScholarInput,
@@ -30,29 +34,41 @@ export class ScholarService {
   }
 
   static async getById(id: string) {
-    const post = await Scholar.findById(id).populate("supervisorId");
-    if (!post) {
+    const scholar = await Scholar.findById(id).populate("supervisorId");
+    if (!scholar) {
       throw ApiError.notFound("Scholar not found");
     }
-    return post;
+    return scholar;
+  }
+
+  static async getBySupervisorId(supervisorId: string) {
+    return Scholar.find({ supervisorId })
+      .populate("supervisorId")
+      .sort({ createdAt: -1 });
   }
 
   static async update(id: string, data: UpdateScholarInput) {
-    const post = await Scholar.findByIdAndUpdate(id, data, {
+    const scholar = await Scholar.findByIdAndUpdate(id, data, {
       new: true,
       runValidators: true,
     }).populate("supervisorId");
-    if (!post) {
+    if (!scholar) {
       throw ApiError.notFound("Scholar not found");
     }
-    return post;
+    return scholar;
   }
 
   static async delete(id: string) {
-    const post = await Scholar.findByIdAndDelete(id);
-    if (!post) {
+    const scholar = await Scholar.findByIdAndDelete(id);
+    if (!scholar) {
       throw ApiError.notFound("Scholar not found");
     }
-    return post;
+    await Promise.all([
+      Phase1.deleteMany({ scholarId: id }),
+      Phase2.deleteMany({ scholarId: id }),
+      Phase3.deleteMany({ scholarId: id }),
+      Phase4.deleteMany({ scholarId: id }),
+    ]);
+    return scholar;
   }
 }

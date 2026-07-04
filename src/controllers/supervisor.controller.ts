@@ -17,13 +17,13 @@ export class SupervisorController {
     }
 
     const supervisor = await SupervisorService.create(parsed.data);
-    return c.json(supervisor, {
-      status: 201,
-    });
+    return ApiResponse.created(c, supervisor, "Supervisor added successfully");
   }
 
   static async getAll(c: Context) {
-    const result = await SupervisorService.getAll();
+    const page = c.req.query("page") ? Number(c.req.query("page")) : undefined;
+    const limit = c.req.query("limit") ? Number(c.req.query("limit")) : undefined;
+    const result = await SupervisorService.getAll(page, limit);
     return ApiResponse.success(c, result);
   }
 
@@ -43,12 +43,12 @@ export class SupervisorController {
     }
 
     const supervisor = await SupervisorService.update(id!, parsed.data);
-    return c.json(supervisor, "Supervisor updated successfully");
+    return ApiResponse.success(c, supervisor, "Supervisor updated successfully");
   }
 
   static async delete(c: Context) {
     const id = c.req.param("id")!;
     await SupervisorService.delete(id);
-    return c.json("Supervisor deleted successfully");
+    return ApiResponse.success(c, null, "Supervisor deleted successfully");
   }
 }

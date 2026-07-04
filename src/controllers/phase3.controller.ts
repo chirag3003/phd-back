@@ -1,7 +1,6 @@
 import type { Context } from "hono";
 import { Phase3Service } from "../services/phase3.service.ts";
 import { Phase2Service } from "../services/phase2.service.ts";
-//import { ScholarService } from "../services/scholar.service.ts";
 import {
   createPhase3Schema,
   updatePhase3Schema,
@@ -28,23 +27,8 @@ export class Phase3Controller {
       );
     }
 
-    //const phase1Seminar1Approved = await Phase1Service.
-
-    const existingSeminarApproved = await Phase3Service.findApprovedSeminar(
-      parsed.data.scholarId,
-      parsed.data.seminarNo,
-    );
-
-    if (existingSeminarApproved) {
-      throw ApiError.badRequest(
-        "Phase 3 has already been approved for this scholar",
-      );
-    }
-
     const phase3 = await Phase3Service.create(parsed.data);
-    return c.json(phase3, {
-      status: 201,
-    });
+    return ApiResponse.created(c, phase3, "Phase 3 record created");
   }
 
   static async getAll(c: Context) {
@@ -76,12 +60,12 @@ export class Phase3Controller {
     }
 
     const phase3 = await Phase3Service.update(id!, parsed.data);
-    return c.json(phase3, "Phase 3 updated successfully");
+    return ApiResponse.success(c, phase3, "Phase 3 updated successfully");
   }
 
   static async delete(c: Context) {
     const id = c.req.param("id")!;
     await Phase3Service.delete(id);
-    return c.json("Phase 3 deleted successfully");
+    return ApiResponse.success(c, null, "Phase 3 deleted successfully");
   }
 }
