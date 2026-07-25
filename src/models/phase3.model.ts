@@ -15,8 +15,8 @@ const phase3Schema = new Schema(
 
     status: {
       type: String,
-      enum: ["pending", "approved", "rejected"],
-      default: "pending",
+      enum: ["approved", "rejected"],
+      required: [true, "Status is required"],
     },
 
     seminarNo: {
