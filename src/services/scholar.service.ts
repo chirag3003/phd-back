@@ -41,6 +41,22 @@ export class ScholarService {
     return scholar;
   }
 
+  static async updateCourseProgress(id: string, status: "Phase 1" | "Phase 2" | "Phase 3" | "Phase 4") {
+    await Scholar.updateOne(
+      { _id: id },
+      {
+        $set: {
+          courseProgress: status,
+        },
+      },
+    );
+    return Scholar.findById(id);
+  }
+
+  static async getByPrn(prn: string) {
+    return Scholar.findOne({ prn }).populate("supervisorId");
+  }
+
   static async getBySupervisorId(supervisorId: string) {
     return Scholar.find({ supervisorId })
       .populate("supervisorId")

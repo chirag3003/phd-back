@@ -28,6 +28,7 @@ export class Phase1Controller {
     }
 
     const phase1 = await Phase1Service.create(parsed.data);
+    await ScholarService.updateCourseProgress(phase1.scholarId as any, "Phase 2");
     return ApiResponse.created(c, phase1, "Phase 1 record created");
   }
 
