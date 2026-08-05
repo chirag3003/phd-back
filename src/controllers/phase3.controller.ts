@@ -11,8 +11,8 @@ import { ApiError } from "../lib/api-error.ts";
 export class Phase3Controller {
   static async create(c: Context) {
     const body = await c.req.json();
-    const parsed = createPhase3Schema.safeParse(body);
 
+    const parsed = createPhase3Schema.safeParse(body);
     if (!parsed.success) {
       throw ApiError.badRequest("Validation failed", parsed.error.issues);
     }
